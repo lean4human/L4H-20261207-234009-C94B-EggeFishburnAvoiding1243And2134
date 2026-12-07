@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-234009-C94B-EggeFishburnAvoiding1243And2134",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, write a permutation of $[n]=\\{1,\\ldots,n\\}$ in one-line notation as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1$ and $\\pi_{i+1}>\\pi_i$. A permutation avoids a classical pattern if it has no subsequence of the same length and relative order as that pattern.\n\nLet $F_n(B)$ be the set of Fishburn permutations of $[n]$ avoiding every pattern in $B$, and let $S_n(B)$ be the set of all permutations of $[n]$ avoiding every pattern in $B$. Prove that for every integer $n\\ge0$,\n$$|F_n(1243,2134)|=|S_n(123,3241)|.$$\nAt $n=0$, each class contains the empty permutation.",
+          "title": "Egge’s Conjecture 10.11 on Fishburn permutations avoiding 1243 and 2134",
+          "value": "The equality gives the enumeration of Fishburn permutations avoiding 1243 and 2134 from a known classical permutation class."
+        },
+        "zh": {
+          "statement": "设 $n$ 为非负整数，将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在满足 $1\\le i<i+1<j\\le n$、$\\pi_i=\\pi_j+1$ 且 $\\pi_{i+1}>\\pi_i$ 的下标 $i,j$，则称其为 Fishburn 置换。若一个置换没有与给定经典模式等长且相对次序相同的子序列，则称它避免该模式。\n\n记 $F_n(B)$ 为 $[n]$ 中避免 $B$ 内每个模式的 Fishburn 置换集合，记 $S_n(B)$ 为 $[n]$ 中避免 $B$ 内每个模式的所有置换集合。证明对每个整数 $n\\ge0$，\n$$|F_n(1243,2134)|=|S_n(123,3241)|.$$\n当 $n=0$ 时，两类各含一个空置换。",
+          "title": "Egge 猜想 10.11：避免 1243 和 2134 的 Fishburn 置换",
+          "value": "该等式将避免 1243 和 2134 的 Fishburn 置换计数归结为一个已有计数公式的经典置换类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.11, p. 37, with definitions in §1, pp. 1 and 3",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge formulated Conjecture 10.11 and reported verification through n = 15. Andrew M. Baxter and Lara K. Pudwell, Proposition 12 (2015), enumerated the classical side via its equality in cardinality with the ascent-sequence class avoiding 021 and 102. TrureTuring commit 5946c2135a8058501e3e5253290a7f766ae1443c, FishburnTenEleven.result, proves the full Fishburn-versus-classical equality for every nonnegative length.",
+        "revision": "0ba6facab9adf277454a4ea90fb7e4b4f0459e9c",
+        "sha256": "b5b4d6af1b55740c719dbe6aee76e1756c092397f4bac61823bff315faf1bf8a"
+      },
+      "state": "preparing",
+      "target_digest": "c8f2a6bcbe1f391ff678175c2a11e124b3dfcd7ee0747539239756b23bb680e6"
+    }
+  }
 }
