@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 only [] is a permutation of the empty list. At n = 1 only [1] is a permutation.",
+      "clause": "permutation-domain",
+      "conclusion": "The common domain is the collection of permutations of [n]. The cardinalities then count the respective subsets.",
+      "definitions": "List.range' 1 n lists 1 through n exactly once. List.Perm means the same entries with the same multiplicities, in any order, so a word is exactly a one-line permutation of [n].",
+      "dependencies": "Uses Mathlib's list range and permutation, shared by both set definitions.",
+      "hypotheses": "The ambient length is n ∈ ℕ. Length n and the absence of repeated values follow from Perm.",
+      "nonvacuity": "There are finitely many reorderings at every n. The ambient list itself is one such reordering.",
+      "quantifiers": "For each n and each candidate list word on either side, membership requires this permutation condition.",
+      "scope_and_credit": "Egge §1 p. 1 uses permutations in one-line notation and p. 3 fixes length n. The frozen manuscript makes the conventional alphabet [n] explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sublist of length k is impossible below length k, including length zero for every listed pattern.",
+      "clause": "classical-occurrence",
+      "conclusion": "occurs holds exactly for classical pattern containment on those four patterns, and ¬ occurs is classical avoidance as in Egge.",
+      "definitions": "For the four patterns in the target, foldr max 0 gives the length k and the pattern uses each rank from 1 to k once. Strict inequalities on adjacent ranks imply strict ordering on all ranks. List.Sublist selects positions in order and permits gaps. Conversely, assign each rank the corresponding value in a subsequence with the same relative order. Each such value is in the word, so the explicit membership conjunct follows.",
+      "dependencies": "Uses a list maximum computed by foldr and Mathlib's List.Sublist, with no adjacency condition on positions.",
+      "hypotheses": "The specific argument applies to the four permutation patterns 1243, 2134, 123, and 3241. Each has all ranks of its length.",
+      "nonvacuity": "On the pattern itself the identity ranks and the full sublist witness occurrence. Shorter words have no occurrence.",
+      "quantifiers": "An occurrence exists when some rank-to-value map sends all adjacent ranks in 1 through ranks to strictly increasing values. Both classes take the negation of this existential for every listed pattern.",
+      "scope_and_credit": "Egge §1 p. 3 writes “In general, we say a sequence α of nonnegative integers contains a sequence β whenever α has a subsequence with the same length and relative order as β. We say α avoids β whenever α does not contain β.” The Lean target calls this encoding only on classical permutation patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below length three there are no index pairs satisfying the bounds. The default zero in getD cannot be selected when evaluating a qualified triple.",
+      "clause": "fishburn-avoidance",
+      "conclusion": "isFishburn specifies precisely the paper's avoidance of the bivincular Fishburn pattern (231, {1}, {1}).",
+      "definitions": "Paper indices j and k become Lean i and j after subtracting one. In the conjunction, π_i = π_j + 1 lets the strict inequality use π_j + 1 in place of π_i. The index inequalities put all three lookups in range.",
+      "dependencies": "Uses bounded list lookups and natural-number equality and order.",
+      "hypotheses": "The only index restrictions express the adjacency of the first two positions and a strictly later third position. The first and last values must differ by exactly one in the specified direction.",
+      "nonvacuity": "The permutation [3,5,1,4,2] fails because the values 3,5,2 occur at qualifying indices, as in Egge's p. 1 example. A decreasing permutation always satisfies the condition.",
+      "quantifiers": "For every pair of zero-based natural indices i, j for which i+1<j<length, the forbidden conjunction is false. This is equivalent to the author's exclusion of any such triple.",
+      "scope_and_credit": "Egge §1 p. 1 defines Fishburn by forbidding “π_j, π_{j+1}, π_k for which j + 1 < k, π_j = π_k + 1, and π_{j+1} > π_j.” This is the extra condition in F_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sole permutation at n=0 is included because neither right-side pattern can occur in it.",
+      "clause": "classical-class-membership",
+      "conclusion": "classicalAvoiders is S_n on the right of the equality.",
+      "definitions": "The set comprehension conjoins list-permutation membership with classical avoidance. The final target uses 123 and 3241 as this basis.",
+      "dependencies": "Uses List.Perm and the rank-based classical occurrence defined above.",
+      "hypotheses": "Uses the same underlying permutations of [n] and the two specific classical patterns on the right.",
+      "nonvacuity": "The decreasing permutation belongs at every n, because each of 123 and 3241 has an increasing pair.",
+      "quantifiers": "Every candidate word must avoid each pattern belonging to the specified basis.",
+      "scope_and_credit": "Egge §1 p. 3 defines S_n as permutations avoiding each designated pattern. The Baxter–Pudwell enumeration cited after Conjecture 10.11 concerns this right-hand class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the empty word has no qualifying triple or nonempty pattern subsequence.",
+      "clause": "fishburn-class-membership",
+      "conclusion": "fishburnAvoiders is F_n on the left of the equality.",
+      "definitions": "The set comprehension combines the common permutation domain, Fishburn triple avoidance and the classical avoidance of each pattern. The final target supplies 1243 and 2134.",
+      "dependencies": "Uses List.Perm, occurs and isFishburn from the frozen target.",
+      "hypotheses": "Fishburn is an additional membership condition on the left. Both basis patterns are classical.",
+      "nonvacuity": "At any length the decreasing permutation is Fishburn and avoids both patterns, as both contain an ascending pair.",
+      "quantifiers": "A word belongs exactly when it is a permutation of [n], is Fishburn, and avoids every listed pattern.",
+      "scope_and_credit": "Egge §1 p. 3 defines F_n as Fishburn permutations avoiding each of the designated patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sets at n = 0 are the singleton containing the empty permutation, so the instance is 1 = 1. At n = 1 both are likewise singletons. There is no expression with n − 1 in the target.",
+      "clause": "all-lengths-cardinality",
+      "conclusion": "The target asserts equality of the Fishburn class cardinality and the classical class cardinality in the positive proof direction.",
+      "definitions": "The four lists are precisely the one-line patterns 1243, 2134, 123 and 3241. Set.ncard is ordinary cardinality here because each set is a subset of the finite set of permutations of List.range' 1 n.",
+      "dependencies": "The frozen target imports Mathlib and needs only the four local definitions and ordinary library operations. Its statement introduces no auxiliary asserted theorem.",
+      "hypotheses": "There are no independent assumptions other than the stated domain and class membership. The paper's verification through n = 15 supplies context.",
+      "nonvacuity": "The sets are finite and nonempty at each length. The use of ncard therefore counts actual class sizes in the universal equality.",
+      "quantifiers": "The outer ∀ quantifies over every natural length, corresponding to Egge's “For all n ≥ 0,” with no positivity or upper-bound assumption.",
+      "scope_and_credit": "Egge arXiv:2208.01484v1 §10 p. 37, Conjecture 10.11, states “For all n ≥ 0, |F_n(1243,2134)| = |S_n(123,3241)|.” The next paragraphs separately report the finite check and Baxter–Pudwell's classical-side enumeration. TrureTuring supplies a later formal proof of the equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfe2212c263b7ed60acd082f8e726a58088ae4ea3e4ed073ecf149edc3e29ed7",
+  "repository": "lean4human/L4H-20261207-234009-C94B-EggeFishburnAvoiding1243And2134",
+  "reviewer_operation": "site-review-3IpJL06h6rau0_eE8I_9hmYTf2MBLwDm0yUk08VJlWQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed paper's §10 Conjecture 10.11 on p. 37 and the definitions on pp. 1 and 3 against the frozen README and Target.lean. The numbered block has one universal cardinality equality. The six anchors cover the common permutation domain, classical occurrence and avoidance, Fishburn exclusion, both class memberships, and the complete quantified equality with its empty-length instance. Egge's following paragraphs report checks through n ≤ 15 and cite Baxter–Pudwell Proposition 12 for a known count of the classical side at positive lengths. The direct bijection discussed there concerns ascent sequences and the classical class, and lies outside the labelled claim. Nearby conjectures 10.10 and 10.12 place different pattern bases in their equalities.",
+  "source_digest": "b5b4d6af1b55740c719dbe6aee76e1756c092397f4bac61823bff315faf1bf8a",
+  "target_id": "proposition"
+}
